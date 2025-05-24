@@ -83,18 +83,18 @@ for (( i=1; i<=$MAX_CYCLES; i++ )); do
         if [[ "$URL" =~ ^http ]]; then
             echo ">>> Scraping: $URL"
             RAW_HTML=$(curl -sL "$URL")
-            PAGE=$(echo "$RAW_HTML" | html2text -width 100 | head -c 10000)
-            SAFE_NAME=$(echo "$URL" | sed 's/[^a-zA-Z0-9]/_/g')
-            OUTFILE_TXT="$ARTICLES_DIR/article_${i}_$(date +%s)_$SAFE_NAME.txt"
-            OUTFILE_HTML="$ARTICLES_DIR/article_${i}_$(date +%s)_$SAFE_NAME.html"
+            TXT_BODY=$(echo "$RAW_HTML" | html2text -width 100)
+            SAFE_NAME=$(echo "$URL" | md5sum | cut -d' ' -f1)
+            OUTFILE_TXT="$ARTICLES_DIR/article_${i}_${SAFE_NAME}.txt"
+            OUTFILE_HTML="$ARTICLES_DIR/article_${i}_${SAFE_NAME}.html"
 
-            if [[ -z "$PAGE" || "$PAGE" =~ ^\s*$ ]]; then
-                echo -e "###SCRAPED: $URL\n[ERROR: No content could be extracted from this URL.]" >> "$CHAT_LOG"
-            else
-                echo "$PAGE" > "$OUTFILE_TXT"
+            if [[ -n "$TXT_BODY" && ! "$TXT_BODY" =~ ^\s*$ ]]; then
+                echo "$TXT_BODY" | head -c 10000 > "$OUTFILE_TXT"
                 echo "$RAW_HTML" > "$OUTFILE_HTML"
                 echo -e "###SCRAPED: $URL\n[Stored at: $OUTFILE_TXT]" >> "$CHAT_LOG"
                 SCRAPED_LOG+=("$URL")
+            else
+                echo -e "###SCRAPED: $URL\n[ERROR: No readable content found.]" >> "$CHAT_LOG"
             fi
         fi
     done <<< "$CHOSEN"
