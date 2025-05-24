@@ -1,0 +1,8 @@
+# ~/llm/homebot_models/homebot-chaotic/Modelfile
+
+FROM llama3
+
+PARAMETER temperature 1.1
+PARAMETER top_p 0.98
+PARAMETER repeat_penalty 1.5
+PARAMETER num_predict 1024

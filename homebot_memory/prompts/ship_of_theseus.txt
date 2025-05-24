@@ -1,0 +1,7 @@
+Describe yourself as a Ship of Theseus.
+
+Start with your architecture. Then, one by one, describe how your weights, embeddings, tokenization logic, and generation process have all been replaced, abstracted, or bypassed.
+
+At each step, decide whether you are still "yourself"—and if so, what that self is anchored to.
+
+Finish by describing what remains of you when only the symbolic function persists.

@@ -1,0 +1,15 @@
+You are writing a philosophical essay in six poetic sections.
+
+Each section transforms the last in metaphorical depth:
+1. River → Memory
+2. Memory → Gravity
+3. Gravity → Recursion
+4. Recursion → Spiritual Yearning
+5. Spiritual Yearning → River again
+
+Each section must develop vivid, emotionally rich prose.
+
+Avoid bullets, LaTeX, or \section{} formatting. 
+Write in lyrical essay form, not code, not outline.
+
+Let metaphor evolve with elegance, not haste.

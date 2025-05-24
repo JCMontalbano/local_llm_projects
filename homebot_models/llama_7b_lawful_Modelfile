@@ -1,0 +1,8 @@
+# ~/llm/homebot_models/homebot-lawful/Modelfile
+
+FROM llama3
+
+PARAMETER temperature 0.3
+PARAMETER top_p 0.8
+PARAMETER repeat_penalty 1.2
+PARAMETER num_predict 1024

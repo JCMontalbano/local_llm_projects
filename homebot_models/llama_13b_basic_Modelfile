@@ -1,0 +1,8 @@
+# ~/llm/homebot_models/llama_13b_basic_Modelfile
+
+FROM ./llama-13b.Q6_K.gguf
+
+PARAMETER temperature 0.7
+PARAMETER top_p 0.9
+PARAMETER repeat_penalty 1.2
+PARAMETER num_predict 1024
